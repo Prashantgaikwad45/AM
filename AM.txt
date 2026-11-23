@@ -1,65 +1,3 @@
-# SY B.Tech — Applied Mathematics Lab
-## Complete Worked Practicals with Theory, Code & Explanation
-
-This notebook covers the following practicals in full, with the theory behind each method,
-a complete, runnable Python implementation, sample output, and a discussion of how the
-concept is used in Computer/IT Engineering:
-
-| No. | Practical |
-|---|---|
-| (1) 1A | Matrix addition, multiplication, and scalar operations |
-| (2) 1B | Eigenvalues/eigenvectors and diagonalization of a matrix |
-| (3) 2A | Discrete & continuous random variables (Binomial & Normal distributions) |
-| (4) 2C | Central Limit Theorem — simulation and plot |
-| (5) 3A | Large sample Z-test for a single mean |
-| (6) 3D | F-test for comparison of variances (small samples) |
-| (7) 4B | n-step transition probability of a Markov chain |
-| (8) 4D | Second-order (higher-order) Markov process simulation |
-| (9) 5A | Karl Pearson's coefficient of correlation |
-| (10) 5D | Multiple Linear Regression on a dataset |
-| (11) 6A | Lagrange's interpolation method |
-| (12) 6B | Newton's (divided-difference) interpolation method |
-
-Each section is self-contained: run the cells in order (top to bottom).
-
-
-
-# PRACTICAL NO. 1 — Linear Algebra
-
-
-
-## 1A: Matrix Addition, Multiplication, and Scalar Operations
-
-**Theory**
-
-A matrix is simply a rectangular table of numbers arranged in rows and columns. Three of the
-most fundamental operations on matrices are:
-
-* **Matrix Addition:** Two matrices of the *same size* $m \times n$ are added by adding the
-  corresponding entries: $(A+B)_{ij} = A_{ij} + B_{ij}$.
-* **Matrix Multiplication:** If $A$ is $m \times n$ and $B$ is $n \times p$ (the number of
-  columns of $A$ must equal the number of rows of $B$), the product $C = AB$ is $m \times p$
-  with $C_{ij} = \sum_{k=1}^{n} A_{ik}B_{kj}$ — i.e., "row of $A$ dotted with column of $B$".
-  Matrix multiplication is **not commutative** in general: $AB \neq BA$.
-* **Scalar Multiplication:** Every entry of the matrix is multiplied by a single number
-  (scalar) $c$: $(cA)_{ij} = c \cdot A_{ij}$.
-
-**Why it matters in Computer Engineering**
-
-* *Image processing* — an image is stored as a matrix of pixel values; brightness/contrast
-  adjustments are scalar operations, and filters/convolutions are matrix operations.
-* *Computer graphics* — 2D/3D rotation, scaling, and translation of objects are all expressed
-  as matrix multiplications.
-* *Neural networks* — each layer computes `output = weights × input + bias`, which is exactly
-  matrix multiplication plus a matrix (vector) addition.
-
-Below we implement the operations **from scratch** (pure Python, to understand the mechanics)
-and then verify the result using NumPy (the library used in real-world code).
-
-
-
------ CODE -----
-
 # ---------------------------------------------------------------
 # 1A: Matrix Addition, Multiplication, and Scalar Operations
 # ---------------------------------------------------------------
@@ -107,61 +45,40 @@ print("A @ B (numpy):\n", An @ Bn)          # matrix multiplication
 print("A * B (numpy, element-wise!):\n", An * Bn)   # NOTE: '*' is elementwise, NOT matrix mult
 print(f"{scalar} * A (numpy):\n", scalar * An)
 
------ OUTPUT -----
-Matrix A            : [[2, 3], [4, 5]]
-Matrix B            : [[1, 0], [2, 1]]
-A + B                : [[3, 3], [6, 6]]
-A x B (A*B)          : [[8, 3], [14, 5]]
-B x A (B*A)          : [[2, 3], [8, 11]]  <-- shows AB != BA
-3 x A               : [[6, 9], [12, 15]]
 
---- NumPy verification ---
-A + B (numpy):
- [[3 3]
- [6 6]]
-A @ B (numpy):
- [[ 8  3]
- [14  5]]
-A * B (numpy, element-wise!):
- [[2 0]
- [8 5]]
-3 * A (numpy):
- [[ 6  9]
- [12 15]]
+Algorithm:
 
-
-
-## 1B: Eigenvalues, Eigenvectors, and Diagonalization
-
-**Theory**
-
-For a square matrix $A$, a non-zero vector $v$ is an **eigenvector** with **eigenvalue**
-$\lambda$ if:
-$$A v = \lambda v$$
-i.e., $A$ only *stretches/shrinks* $v$ (by factor $\lambda$) instead of rotating it.
-Eigenvalues are found by solving the **characteristic equation**:
-$$\det(A - \lambda I) = 0$$
-
-**Diagonalization:** If an $n\times n$ matrix $A$ has $n$ linearly independent eigenvectors,
-it can be written as
-$$A = P D P^{-1}$$
-where $D$ is a diagonal matrix of eigenvalues and $P$ is the matrix whose columns are the
-corresponding eigenvectors. Diagonal form makes repeated operations (like computing $A^k$)
-extremely fast, since $A^k = P D^k P^{-1}$ and raising a diagonal matrix to a power is trivial.
-
-**Applications**
-
-* *PCA (Principal Component Analysis)* in machine learning uses eigenvectors of the
-  covariance matrix to find directions of maximum variance in data.
-* *Google's PageRank* and *Markov chain steady states* rely on the eigenvector for eigenvalue 1.
-* *Vibration/structural analysis, stability analysis of control systems.*
-
-We compute eigenvalues/eigenvectors with `numpy.linalg.eig` (works for any size matrix) and
-then diagonalize and verify $A = PDP^{-1}$.
+1. Start.
+2. Define two matrices A and B and a scalar value.
+3. Define a function to perform matrix addition:
+   a. Access corresponding elements of both matrices.
+   b. Add the corresponding elements.
+   c. Store the results in a new matrix.
+   d. Return the resultant matrix.
+4. Define a function to perform matrix multiplication:
+   a. Find the number of rows and columns of both matrices.
+   b. Check whether columns of A equal rows of B.
+   c. Initialize a result matrix with zeros.
+   d. Multiply corresponding row and column elements.
+   e. Add the products and store the result.
+   f. Return the resultant matrix.
+5. Define a function for scalar multiplication:
+   a. Multiply every element of the matrix by the scalar.
+   b. Return the resultant matrix.
+6. Display the original matrices.
+7. Perform and display:
+   a. Matrix addition (A + B).
+   b. Matrix multiplication (A × B).
+   c. Matrix multiplication (B × A).
+   d. Scalar multiplication (3 × A).
+8. Convert matrices into NumPy arrays.
+9. Verify the operations using NumPy.
+10. Display all results.
+11. Stop.
 
 
 
------ CODE -----
+
 
 # ---------------------------------------------------------------
 # 1B: Eigenvalues / Eigenvectors and Diagonalization
@@ -199,90 +116,27 @@ A_power5_via_D  = P @ np.diag(eigenvalues**5) @ P_inv
 print("\nA^5 computed directly:\n", np.round(A_power5_direct, 3))
 print("\nA^5 computed via diagonalization (P D^5 P^-1):\n", np.round(A_power5_via_D.real, 3))
 
------ OUTPUT -----
-Matrix A:
- [[4. 1. 0.]
- [2. 3. 0.]
- [0. 0. 5.]]
 
-Eigenvalues (lambda): [5. 2. 5.]
+#Algorithm:
 
-Eigenvectors (as columns of P):
- [[ 0.70710678 -0.4472136   0.        ]
- [ 0.70710678  0.89442719  0.        ]
- [ 0.          0.          1.        ]]
-
-Diagonal matrix D:
- [[5. 0. 0.]
- [0. 2. 0.]
- [0. 0. 5.]]
-
-Reconstructed A = P D P^-1:
- [[4. 1. 0.]
- [2. 3. 0.]
- [0. 0. 5.]]
-
-Matches original A?  True
-
-A^5 computed directly:
- [[2094. 1031.    0.]
- [2062. 1063.    0.]
- [   0.    0. 3125.]]
-
-A^5 computed via diagonalization (P D^5 P^-1):
- [[2094. 1031.    0.]
- [2062. 1063.    0.]
- [   0.    0. 3125.]]
+1. Start.
+2. Import the NumPy library.
+3. Define a square matrix A.
+4. Calculate the eigenvalues and eigenvectors using the numpy.linalg.eig() function.
+5. Store the eigenvectors in matrix P.
+6. Create a diagonal matrix D using the eigenvalues.
+7. Calculate the inverse of matrix P.
+8. Reconstruct the original matrix using A = P × D × P⁻¹.
+9. Display the diagonal matrix and reconstructed matrix.
+10. Verify whether the reconstructed matrix matches the original matrix using allclose().
+11. Calculate the fifth power of A directly.
+12. Calculate the fifth power using diagonalization: A⁵ = P × D⁵ × P⁻¹.
+13. Display both results for comparison.
+14. Stop.
 
 
 
-# PRACTICAL NO. 2 — Probability Distributions
 
-
-
-## 2A: Discrete and Continuous Random Variables (Binomial & Normal Distributions)
-
-**Theory**
-
-* A **discrete random variable** takes countable values. The **Binomial distribution**
-  $X \sim B(n,p)$ models the number of successes in $n$ independent trials, each with success
-  probability $p$:
-  $$P(X=k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad \text{Mean}=np,\ \text{Variance}=np(1-p)$$
-* A **continuous random variable** takes any value in an interval. The **Normal (Gaussian)
-  distribution** $X \sim N(\mu,\sigma^2)$ has probability *density* (not probability mass):
-  $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
-
-**Applications**
-
-* Binomial: modelling number of defective items in a batch, packet-loss counts in networking,
-  pass/fail of test cases.
-* Normal: modelling measurement noise, sensor errors, exam scores; foundational for
-  statistics/ML (e.g. Gaussian Naive Bayes, noise models in signal processing).
-
-Below we compute the PMF of a Binomial variable and the PDF of a Normal variable, verify their
-mean/variance formulas, and plot both.
-
-
-
------ CODE -----
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.stats import binom, norm
-
-# ---------- Discrete: Binomial distribution ----------
-n, p = 10, 0.4                      # 10 trials, success probability 0.4
-k_values = np.arange(0, n + 1)
-pmf = binom.pmf(k_values, n, p)      # P(X = k) for each k
-print(pmf)
-
------ OUTPUT -----
-[6.04661760e-03 4.03107840e-02 1.20932352e-01 2.14990848e-01
- 2.50822656e-01 2.00658125e-01 1.11476736e-01 4.24673280e-02
- 1.06168320e-02 1.57286400e-03 1.04857600e-04]
-
-
-
------ CODE -----
 # ---------------------------------------------------------------
 # 2A: Binomial (discrete) & Normal (continuous) random variables
 # ---------------------------------------------------------------
@@ -332,74 +186,33 @@ axes[1].set_ylabel("f(x)  (density)")
 plt.tight_layout()
 plt.show()
 
------ OUTPUT -----
-Binomial distribution B(n=10, p=0.4)
-  P(X= 0) = 0.0060
-  P(X= 1) = 0.0403
-  P(X= 2) = 0.1209
-  P(X= 3) = 0.2150
-  P(X= 4) = 0.2508
-  P(X= 5) = 0.2007
-  P(X= 6) = 0.1115
-  P(X= 7) = 0.0425
-  P(X= 8) = 0.0106
-  P(X= 9) = 0.0016
-  P(X=10) = 0.0001
+Algorithm:
 
-Theoretical mean  (n*p)      = 4.0
-Simulated  mean (10000 draws) = 3.9972
-Theoretical variance n*p*(1-p) = 2.4
-Simulated  variance            = 2.3875
-
-Normal distribution N(mu=0, sigma=1)
-P(-1 < X < 1) = 0.6827  (theoretical ~ 0.6827, the '68%% rule')
-
-
-
-## 2C: Central Limit Theorem (CLT) — Simulation and Plot
-
-**Theory**
-
-The **Central Limit Theorem** states that if we repeatedly draw random samples of size $n$
-(large enough, typically $n \ge 30$) from *any* population — no matter its original shape —
-and compute the sample mean each time, the distribution of those sample means will approach a
-**Normal distribution**, centered at the population mean $\mu$, with standard deviation
-(the *standard error*) $\sigma/\sqrt{n}$.
-
-This is one of the most important results in statistics because it justifies using
-normal-distribution-based tests (Z-tests, confidence intervals) even when the underlying data
-is not normal.
-
-**Applications**
-
-* Justifies A/B testing and confidence-interval estimation in software/analytics products.
-* Underpins quality-control sampling in manufacturing.
-* Basis for bootstrapping and many statistical-inference methods used in data science.
-
-Below we start from a **non-normal** population (Uniform distribution) and show that the
-sampling distribution of the mean is nevertheless approximately normal.
+1. Start.
+2. Import NumPy, Matplotlib and SciPy statistical libraries.
+3. Set the number of trials n = 10 and probability of success p = 0.4.
+4. Generate possible values of successes from 0 to n.
+5. Calculate the probability of each value using the Binomial PMF.
+6. Display the binomial probabilities.
+7. Calculate the theoretical mean and variance using the binomial distribution formulas.
+8. Generate 10,000 random binomial samples.
+9. Calculate and display the simulated mean and variance.
+10. Set the mean and standard deviation of the Normal distribution to 0 and 1 respectively.
+11. Generate values between -4 and 4.
+12. Calculate the Normal PDF for these values.
+13. Calculate the probability between -1 and 1 using the CDF.
+14. Create two subplots:
+    a. Plot the Binomial distribution using a bar graph.
+    b. Plot the Normal distribution using a line graph.
+    c. Highlight the region between -1 and 1.
+15. Display both plots.
+16. Stop.
 
 
 
------ CODE -----
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.stats import norm
-
-# Step 1: A clearly NON-normal population -- Uniform[0, 1]
-population = np.random.uniform(0, 1, 100000)
-print(population)
-print(len(population))
-
------ OUTPUT -----
-[0.16970028 0.97176225 0.80120271 ... 0.68292485 0.17595724 0.9493568 ]
-100000
 
 
-
------ CODE -----
-
-# ---------------------------------------------------------------
+ ---------------------------------------------------------------
 # 2C: Central Limit Theorem - simulation and plot
 # ---------------------------------------------------------------
 import numpy as np
@@ -452,46 +265,28 @@ plt.legend()
 plt.grid(alpha=0.3)
 plt.show()
 
------ OUTPUT -----
+Algorithm:
 
-=====
-1000
-=====
-
-Population mean                      : 0.5009
-Population std dev                   : 0.2888
-Mean of the 1000 sample means         : 0.5000  (should be close to population mean)
-Std dev of the 1000 sample means      : 0.0536
-Theoretical standard error (sigma/√n) : 0.0527  (should match line above)
-
-
-
-# PRACTICAL NO. 3 — Hypothesis Testing
-
-
-
-## 3A: Large Sample Test for a Single Mean (Z-test)
-
-**Theory**
-
-Used when we want to test whether a population mean equals some hypothesized value $\mu_0$,
-given a **large** sample ($n \ge 30$), so that the sample mean is (by the CLT) approximately
-normally distributed.
-
-* **Null hypothesis** $H_0: \mu = \mu_0$
-* **Test statistic:**
-  $$Z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$$
-  (population $\sigma$ used if known; otherwise sample standard deviation $s$ is a good
-  large-sample approximation).
-* Compare $|Z|$ to the critical value $Z_{\alpha/2}$ (e.g. 1.96 for $\alpha=0.05$,
-  two-tailed), or equivalently compare the p-value to $\alpha$.
-
-**Applications:** Quality control (is the average weight/size of a manufactured batch equal to
-spec?), performance testing (is average response time equal to an SLA target?), A/B testing.
+1. Start.
+2. Import NumPy, Matplotlib and SciPy libraries.
+3. Generate a non-normal population of 100000 random values using Uniform distribution between 0 and 1.
+4. Set the sample size to 30 and the number of samples to 1000.
+5. Repeatedly select random samples from the population.
+6. Calculate the mean of each selected sample.
+7. Store all sample means in an array.
+8. Calculate the mean of all sample means.
+9. Calculate the standard deviation of sample means.
+10. Calculate the theoretical standard error using population standard deviation divided by the square root of sample size.
+11. Display the population mean, population standard deviation, mean of sample means and standard error.
+12. Generate values for the Normal distribution using the calculated mean and standard deviation.
+13. Plot a histogram of the sample means.
+14. Plot the Normal curve over the histogram.
+15. Add the title, labels and legend.
+16. Display the graph.
+17. Stop.
 
 
 
------ CODE -----
 # ---------------------------------------------------------------
 # 3A: Large Sample Z-test for a Single Mean
 # ---------------------------------------------------------------
@@ -550,80 +345,36 @@ print("\nInterpretation: since the p-value is compared against alpha = 0.05,")
 print("we", "REJECT" if result["Conclusion"] == "Reject H0" else "DO NOT REJECT",
       "the claim that the true mean fill volume is 50 ml.")
 
------ OUTPUT -----
-n                   : 40
-Sample Mean         : 50.4208
-Hypothesized Mean   : 50
-Z-statistic         : 1.3622
-p-value             : 0.17314
-alpha               : 0.05
-Conclusion          : Fail to Reject H0
+3A. LARGE SAMPLE Z-TEST FOR A SINGLE MEAN
 
-Interpretation: since the p-value is compared against alpha = 0.05,
-we DO NOT REJECT the claim that the true mean fill volume is 50 ml.
+Algorithm:
 
-
-
------ CODE -----
-import builtins
-print(dir(builtins))
-
------ OUTPUT -----
-['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException', 'BaseExceptionGroup', 'BlockingIOError', 'BrokenPipeError', 'BufferError', 'BytesWarning', 'ChildProcessError', 'ConnectionAbortedError', 'ConnectionError', 'ConnectionRefusedError', 'ConnectionResetError', 'DeprecationWarning', 'EOFError', 'Ellipsis', 'EncodingWarning', 'EnvironmentError', 'Exception', 'ExceptionGroup', 'False', 'FileExistsError', 'FileNotFoundError', 'FloatingPointError', 'FutureWarning', 'GeneratorExit', 'IOError', 'ImportError', 'ImportWarning', 'IndentationError', 'IndexError', 'InterruptedError', 'IsADirectoryError', 'KeyError', 'KeyboardInterrupt', 'LookupError', 'MemoryError', 'ModuleNotFoundError', 'NameError', 'None', 'NotADirectoryError', 'NotImplemented', 'NotImplementedError', 'OSError', 'OverflowError', 'PendingDeprecationWarning', 'PermissionError', 'ProcessLookupError', 'PythonFinalizationError', 'RecursionError', 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning', 'StopAsyncIteration', 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError', 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError', 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError', 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning', 'ValueError', 'Warning', 'ZeroDivisionError', '_IncompleteInputError', '__IPYTHON__', '__build_class__', '__debug__', '__doc__', '__import__', '__loader__', '__name__', '__package__', '__spec__', 'abs', 'aiter', 'all', 'anext', 'any', 'ascii', 'bin', 'bool', 'breakpoint', 'bytearray', 'bytes', 'callable', 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits', 'delattr', 'dict', 'dir', 'display', 'divmod', 'enumerate', 'eval', 'exec', 'execfile', 'filter', 'float', 'format', 'frozenset', 'get_ipython', 'getattr', 'globals', 'hasattr', 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass', 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview', 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property', 'range', 'repr', 'reversed', 'round', 'runfile', 'set', 'setattr', 'slice', 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars', 'zip']
-
-
-
------ CODE -----
-print(dir(list))
-
------ OUTPUT -----
-['__add__', '__class__', '__class_getitem__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__getstate__', '__gt__', '__hash__', '__iadd__', '__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'append', 'clear', 'copy', 'count', 'extend', 'index', 'insert', 'pop', 'remove', 'reverse', 'sort']
+1. Start.
+2. Import NumPy and the Normal distribution function from SciPy.
+3. Define a function for the Z-test.
+4. Accept the sample data, hypothesized mean, population standard deviation, significance level and alternative hypothesis.
+5. Convert the sample data into a NumPy array.
+6. Calculate the sample size and sample mean.
+7. If population standard deviation is not provided, calculate the sample standard deviation.
+8. Calculate the Z-statistic using:
+   Z = (Sample Mean - Hypothesized Mean) / (Standard Deviation / √Sample Size).
+9. Calculate the p-value according to the alternative hypothesis:
+   a. Two-sided test.
+   b. Greater-than test.
+   c. Less-than test.
+10. Compare the p-value with the significance level.
+11. If p-value is less than or equal to alpha, reject the null hypothesis. Otherwise, fail to reject the null hypothesis.
+12. Return the sample size, means, Z-statistic, p-value and conclusion.
+13. Generate sample data for the bottle-filling example.
+14. Set the hypothesized mean to 50.
+15. Call the Z-test function and display the results.
+16. Display the final interpretation.
+17. Stop.
 
 
 
------ CODE -----
-import numpy
-print(dir(numpy))
-
------ OUTPUT -----
-['False_', 'ScalarType', 'True_', '_CopyMode', '_NoValue', '__NUMPY_SETUP__', '__all__', '__array_api_version__', '__array_namespace_info__', '__builtins__', '__cached__', '__config__', '__dir__', '__doc__', '__expired_attributes__', '__file__', '__former_attrs__', '__future_scalars__', '__getattr__', '__loader__', '__name__', '__numpy_submodules__', '__package__', '__path__', '__spec__', '__version__', '_array_api_info', '_core', '_distributor_init', '_expired_attrs_2_0', '_get_promotion_state', '_globals', '_int_extended_msg', '_mat', '_msg', '_no_nep50_warning', '_pyinstaller_hooks_dir', '_pytesttester', '_set_promotion_state', '_specific_msg', '_type_info', '_typing', '_utils', 'abs', 'absolute', 'acos', 'acosh', 'add', 'all', 'allclose', 'amax', 'amin', 'angle', 'any', 'append', 'apply_along_axis', 'apply_over_axes', 'arange', 'arccos', 'arccosh', 'arcsin', 'arcsinh', 'arctan', 'arctan2', 'arctanh', 'argmax', 'argmin', 'argpartition', 'argsort', 'argwhere', 'around', 'array', 'array2string', 'array_equal', 'array_equiv', 'array_repr', 'array_split', 'array_str', 'asanyarray', 'asarray', 'asarray_chkfinite', 'ascontiguousarray', 'asfortranarray', 'asin', 'asinh', 'asmatrix', 'astype', 'atan', 'atan2', 'atanh', 'atleast_1d', 'atleast_2d', 'atleast_3d', 'average', 'bartlett', 'base_repr', 'binary_repr', 'bincount', 'bitwise_and', 'bitwise_count', 'bitwise_invert', 'bitwise_left_shift', 'bitwise_not', 'bitwise_or', 'bitwise_right_shift', 'bitwise_xor', 'blackman', 'block', 'bmat', 'bool', 'bool_', 'broadcast', 'broadcast_arrays', 'broadcast_shapes', 'broadcast_to', 'busday_count', 'busday_offset', 'busdaycalendar', 'byte', 'bytes_', 'c_', 'can_cast', 'cbrt', 'cdouble', 'ceil', 'char', 'character', 'choose', 'clip', 'clongdouble', 'column_stack', 'common_type', 'complex128', 'complex256', 'complex64', 'complexfloating', 'compress', 'concat', 'concatenate', 'conj', 'conjugate', 'convolve', 'copy', 'copysign', 'copyto', 'core', 'corrcoef', 'correlate', 'cos', 'cosh', 'count_nonzero', 'cov', 'cross', 'csingle', 'ctypeslib', 'cumprod', 'cumsum', 'cumulative_prod', 'cumulative_sum', 'datetime64', 'datetime_as_string', 'datetime_data', 'deg2rad', 'degrees', 'delete', 'diag', 'diag_indices', 'diag_indices_from', 'diagflat', 'diagonal', 'diff', 'digitize', 'divide', 'divmod', 'dot', 'double', 'dsplit', 'dstack', 'dtype', 'dtypes', 'e', 'ediff1d', 'einsum', 'einsum_path', 'emath', 'empty', 'empty_like', 'equal', 'errstate', 'euler_gamma', 'exceptions', 'exp', 'exp2', 'expand_dims', 'expm1', 'extract', 'eye', 'f2py', 'fabs', 'fft', 'fill_diagonal', 'finfo', 'fix', 'flatiter', 'flatnonzero', 'flexible', 'flip', 'fliplr', 'flipud', 'float128', 'float16', 'float32', 'float64', 'float_power', 'floating', 'floor', 'floor_divide', 'fmax', 'fmin', 'fmod', 'format_float_positional', 'format_float_scientific', 'frexp', 'from_dlpack', 'frombuffer', 'fromfile', 'fromfunction', 'fromiter', 'frompyfunc', 'fromregex', 'fromstring', 'full', 'full_like', 'gcd', 'generic', 'genfromtxt', 'geomspace', 'get_include', 'get_printoptions', 'getbufsize', 'geterr', 'geterrcall', 'gradient', 'greater', 'greater_equal', 'half', 'hamming', 'hanning', 'heaviside', 'histogram', 'histogram2d', 'histogram_bin_edges', 'histogramdd', 'hsplit', 'hstack', 'hypot', 'i0', 'identity', 'iinfo', 'imag', 'in1d', 'index_exp', 'indices', 'inexact', 'inf', 'info', 'inner', 'insert', 'int16', 'int32', 'int64', 'int8', 'int_', 'intc', 'integer', 'interp', 'intersect1d', 'intp', 'invert', 'is_busday', 'isclose', 'iscomplex', 'iscomplexobj', 'isdtype', 'isfinite', 'isfortran', 'isin', 'isinf', 'isnan', 'isnat', 'isneginf', 'isposinf', 'isreal', 'isrealobj', 'isscalar', 'issubdtype', 'iterable', 'ix_', 'kaiser', 'kron', 'lcm', 'ldexp', 'left_shift', 'less', 'less_equal', 'lexsort', 'lib', 'linalg', 'linspace', 'little_endian', 'load', 'loadtxt', 'log', 'log10', 'log1p', 'log2', 'logaddexp', 'logaddexp2', 'logical_and', 'logical_not', 'logical_or', 'logical_xor', 'logspace', 'long', 'longdouble', 'longlong', 'ma', 'mask_indices', 'matmul', 'matrix', 'matrix_transpose', 'max', 'maximum', 'may_share_memory', 'mean', 'median', 'memmap', 'meshgrid', 'mgrid', 'min', 'min_scalar_type', 'minimum', 'mintypecode', 'mod', 'modf', 'moveaxis', 'multiply', 'nan', 'nan_to_num', 'nanargmax', 'nanargmin', 'nancumprod', 'nancumsum', 'nanmax', 'nanmean', 'nanmedian', 'nanmin', 'nanpercentile', 'nanprod', 'nanquantile', 'nanstd', 'nansum', 'nanvar', 'ndarray', 'ndenumerate', 'ndim', 'ndindex', 'nditer', 'negative', 'nested_iters', 'newaxis', 'nextafter', 'nonzero', 'not_equal', 'number', 'object_', 'ogrid', 'ones', 'ones_like', 'outer', 'packbits', 'pad', 'partition', 'percentile', 'permute_dims', 'pi', 'piecewise', 'place', 'poly', 'poly1d', 'polyadd', 'polyder', 'polydiv', 'polyfit', 'polyint', 'polymul', 'polynomial', 'polysub', 'polyval', 'positive', 'pow', 'power', 'printoptions', 'prod', 'promote_types', 'ptp', 'put', 'put_along_axis', 'putmask', 'quantile', 'r_', 'rad2deg', 'radians', 'random', 'ravel', 'ravel_multi_index', 'real', 'real_if_close', 'rec', 'recarray', 'reciprocal', 'record', 'remainder', 'repeat', 'require', 'reshape', 'resize', 'result_type', 'right_shift', 'rint', 'roll', 'rollaxis', 'roots', 'rot90', 'round', 'row_stack', 's_', 'save', 'savetxt', 'savez', 'savez_compressed', 'sctypeDict', 'searchsorted', 'select', 'set_printoptions', 'setbufsize', 'setdiff1d', 'seterr', 'seterrcall', 'setxor1d', 'shape', 'shares_memory', 'short', 'show_config', 'show_runtime', 'sign', 'signbit', 'signedinteger', 'sin', 'sinc', 'single', 'sinh', 'size', 'sort', 'sort_complex', 'spacing', 'split', 'sqrt', 'square', 'squeeze', 'stack', 'std', 'str_', 'strings', 'subtract', 'sum', 'swapaxes', 'take', 'take_along_axis', 'tan', 'tanh', 'tensordot', 'test', 'testing', 'tile', 'timedelta64', 'trace', 'transpose', 'trapezoid', 'trapz', 'tri', 'tril', 'tril_indices', 'tril_indices_from', 'trim_zeros', 'triu', 'triu_indices', 'triu_indices_from', 'true_divide', 'trunc', 'typecodes', 'typename', 'typing', 'ubyte', 'ufunc', 'uint', 'uint16', 'uint32', 'uint64', 'uint8', 'uintc', 'uintp', 'ulong', 'ulonglong', 'union1d', 'unique', 'unique_all', 'unique_counts', 'unique_inverse', 'unique_values', 'unpackbits', 'unravel_index', 'unsignedinteger', 'unstack', 'unwrap', 'ushort', 'vander', 'var', 'vdot', 'vecdot', 'vectorize', 'void', 'vsplit', 'vstack', 'where', 'zeros', 'zeros_like']
 
 
-
------ CODE -----
-import numpy as np
-np.random.seed(1)
-data = np.random.normal(loc=50.6, scale=2.0, size=2)   # simulated sample
-print(data)
-
------ OUTPUT -----
-[53.84869073 49.37648717]
-
-
-
-## 3D: F-test for Comparison of Variances (Small Samples)
-
-**Theory**
-
-The **F-test** checks whether **two populations have equal variances**, i.e.
-$H_0: \sigma_1^2 = \sigma_2^2$ vs $H_1: \sigma_1^2 \neq \sigma_2^2$. It is commonly used
-*before* a two-sample t-test, to decide whether "equal variance" or "unequal variance" t-test
-should be applied.
-
-* **Test statistic:**
-  $$F = \frac{s_1^2}{s_2^2}$$
-  where $s_1^2$ is the **larger** sample variance (by convention we put the larger variance on
-  top so $F \ge 1$), with degrees of freedom $(n_1-1, n_2-1)$.
-* Under $H_0$, $F$ follows an **F-distribution**. Reject $H_0$ if $F$ exceeds the critical
-  value $F_{\alpha/2}(n_1-1, n_2-1)$, or if the p-value $\le \alpha$.
-
-**Applications:** Comparing consistency/precision of two machines, two manufacturing
-processes, or two algorithms' timing variability, before deciding which comparison test
-(t-test variant) is valid.
-
-
-
------ CODE -----
 # ---------------------------------------------------------------
 # 3D: F-test for Comparison of Variances (small samples)
 # ---------------------------------------------------------------
@@ -676,59 +427,33 @@ print("\nInterpretation: F compares the spread (variance) of the two machines' o
 print("A large F far from 1, exceeding the critical value, means the machines differ")
 print("significantly in consistency/precision, not just in average output.")
 
------ OUTPUT -----
-Variance 1            : 0.0581
-Variance 2            : 0.639
-F-statistic           : 11.0
-df1, df2              : (6, 6)
-Critical F (alpha/2)  : 5.8198
-p-value               : 0.010176
-Conclusion            : Reject H0 (variances differ)
+Algorithm:
 
-Interpretation: F compares the spread (variance) of the two machines' output.
-A large F far from 1, exceeding the critical value, means the machines differ
-significantly in consistency/precision, not just in average output.
-
-
-
------ CODE -----
-vehicle = {'brand':'tesla', 'model':2026, 'price':287000}
-print(vehicle)
-print(vehicle.keys())
-print(vehicle.values())
-print(vehicle.items())
-
------ OUTPUT -----
-{'brand': 'tesla', 'model': 2026, 'price': 287000}
-dict_keys(['brand', 'model', 'price'])
-dict_values(['tesla', 2026, 287000])
-dict_items([('brand', 'tesla'), ('model', 2026), ('price', 287000)])
+1. Start.
+2. Import NumPy and the F-distribution function from SciPy.
+3. Define a function for the F-test.
+4. Accept two sample datasets and significance level.
+5. Convert both samples into NumPy arrays.
+6. Calculate the sample variance of both datasets.
+7. Calculate the sample sizes of both datasets.
+8. Compare the two variances.
+9. Place the larger variance in the numerator and the smaller variance in the denominator.
+10. Calculate the F-statistic.
+11. Calculate the degrees of freedom:
+    df1 = Numerator sample size - 1.
+    df2 = Denominator sample size - 1.
+12. Calculate the two-tailed p-value.
+13. Calculate the critical F-value using the significance level.
+14. Compare the F-statistic with the critical value.
+15. If F-statistic is greater than the critical value, reject the null hypothesis. Otherwise, fail to reject the null hypothesis.
+16. Return both variances, F-statistic, degrees of freedom, critical value, p-value and conclusion.
+17. Define sample data for two machines.
+18. Call the F-test function and display the results.
+19. Display the interpretation.
+20. Stop.
 
 
 
-# PRACTICAL NO. 4 — Stochastic Processes & Markov Chains
-
-
-
-## 4B: n-Step Transition Probability
-
-**Theory**
-
-A **Markov chain** is a sequence of random states where the probability of moving to the next
-state depends *only* on the current state (the "memoryless" property), captured in a
-**transition matrix** $P$, where $P_{ij}$ = probability of moving from state $i$ to state $j$
-in one step.
-
-The probability of moving from state $i$ to state $j$ in exactly $n$ steps is given by the
-$(i,j)$ entry of the matrix $P$ raised to the power $n$:
-$$P^{(n)} = P^n$$
-
-**Applications:** Google PageRank (web-surfer model), predicting weather sequences, modelling
-user navigation on a website/app, queueing systems, genetics (Markov models of DNA sequences).
-
-
-
------ CODE -----
 
 # ---------------------------------------------------------------
 # (7) 4B: n-step Transition Probability of a Markov Chain
@@ -785,69 +510,32 @@ plt.show()
 print("\nNote: as n grows large, every row of P^n converges to the same values —")
 print("this limiting row is the Markov chain's steady-state (stationary) distribution.")
 
------ OUTPUT -----
+Algorithm:
 
-1-step transition matrix P^1:
-[[0.7 0.2 0.1]
- [0.1 0.6 0.3]
- [0.4 0.2 0.4]]
-
-2-step transition matrix P^2:
-[[0.55 0.28 0.17]
- [0.25 0.44 0.31]
- [0.46 0.28 0.26]]
-
-5-step transition matrix P^5:
-[[0.4378 0.3299 0.2323]
- [0.4119 0.3402 0.2479]
- [0.4353 0.3299 0.2347]]
-
-10-step transition matrix P^10:
-[[0.4287 0.3333 0.238 ]
- [0.4284 0.3334 0.2382]
- [0.4287 0.3333 0.238 ]]
-
-20-step transition matrix P^20:
-[[0.4286 0.3333 0.2381]
- [0.4286 0.3333 0.2381]
- [0.4286 0.3333 0.2381]]
-
-Example reading: P^5[0][2] = probability of Rainy in 5 steps, given it is Sunny today.
-
------ OUTPUT -----
-
-Note: as n grows large, every row of P^n converges to the same values —
-this limiting row is the Markov chain's steady-state (stationary) distribution.
+1. Start.
+2. Import NumPy and Matplotlib libraries.
+3. Define a function to validate the transition matrix.
+4. Convert the given transition matrix into a NumPy array.
+5. Check whether the matrix is square.
+6. Check whether all row sums are equal to 1.
+7. Check that all elements are between 0 and 1.
+8. If any condition is invalid, display an error.
+9. Define a function to calculate n-step transition probability.
+10. Validate the transition matrix.
+11. Calculate the nth power of the transition matrix using matrix_power().
+12. Define a three-state weather transition matrix representing Sunny, Cloudy and Rainy states.
+13. Calculate and display transition matrices for n = 1, 2, 5, 10 and 20.
+14. Extract the probabilities of transitions starting from the Sunny state.
+15. Store the probabilities for all 20 steps.
+16. Plot the transition probabilities against the number of steps.
+17. Add labels, title, legend and grid.
+18. Display the graph.
+19. Stop.
 
 
 
-## 4D: Simulating a Higher-Order (Second-Order) Markov Process
 
-**Theory**
-
-A **first-order** Markov chain assumes the next state depends only on the *current* state.
-A **second-order** Markov chain relaxes this slightly: the next state depends on the **last
-two** states, $P(X_{t+1} \mid X_t, X_{t-1})$. This is still "Markov" in a generalized sense —
-memory is finite (length 2) rather than infinite.
-
-A standard trick to simulate/analyze a second-order chain is to convert it into an
-equivalent **first-order** chain whose states are *pairs* of the original states,
-i.e. new state $= (X_{t-1}, X_t)$. This is exactly what we do below.
-
-**Applications:** Text/language modelling (predicting the next word from the previous two
-words — bigram-conditioned models), DNA sequence analysis, more realistic weather/traffic
-models where "yesterday and today" jointly influence "tomorrow".
-
-
-
-**Read Explanation from here:**
-
-https://chatgpt.com/share/6acefc92-a204-83ec-924c-0ac37c2141f1
-
-
-
------ CODE -----
-from collections import defaultdict, Counter
+rom collections import defaultdict, Counter
 import numpy as np
 
 # Step 1: Historical weather observations
@@ -903,77 +591,37 @@ if current_pair in transition_probabilities:
 else:
     print("Insufficient data for this pair.")
 
------ OUTPUT -----
-Learned transition probabilities:
+Algorithm:
 
-('Sunny', 'Cloudy') ->
-  Rainy: 100.00%
-
-('Cloudy', 'Rainy') ->
-  Rainy: 66.67%
-  Sunny: 33.33%
-
-('Rainy', 'Rainy') ->
-  Cloudy: 100.00%
-
-('Rainy', 'Cloudy') ->
-  Sunny: 100.00%
-
-('Cloudy', 'Sunny') ->
-  Cloudy: 100.00%
-
-('Rainy', 'Sunny') ->
-  Sunny: 100.00%
-
-('Sunny', 'Sunny') ->
-  Cloudy: 100.00%
-
-Previous two states: ('Sunny', 'Cloudy')
-Predicted next state: Rainy
-
-
-
------ CODE -----
+1. Start.
+2. Import defaultdict, Counter and NumPy libraries.
+3. Define a list containing historical weather observations.
+4. Initialize a dictionary to store transition counts.
+5. Traverse the weather observations starting from the third observation.
+6. Select the previous two weather states.
+7. Identify the next weather state.
+8. Count the occurrence of each transition from the previous two states to the next state.
+9. Initialize a dictionary to store transition probabilities.
+10. For each previous-state pair:
+    a. Calculate the total number of transitions.
+    b. Divide each transition count by the total count.
+    c. Store the calculated probabilities.
+11. Display the learned transition probabilities.
+12. Select the last two weather observations as the current state pair.
+13. Check whether the current pair exists in the transition probability dictionary.
+14. If the pair exists:
+    a. Extract the possible next states.
+    b. Extract their corresponding probabilities.
+    c. Initialize a random number generator.
+    d. Select the next state using the probabilities.
+    e. Display the previous two states and predicted state.
+15. Otherwise, display insufficient data.
+16. Stop.
 
 
 
 
-# PRACTICAL NO. 5 — Correlation and Regression Analysis
 
-
-
-## 5A: Karl Pearson's Coefficient of Correlation
-
-**Theory**
-
-Karl Pearson's correlation coefficient $r$ measures the strength and direction of the
-**linear** relationship between two numeric variables $X$ and $Y$:
-
-$$r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i-\bar{x})^2}\sqrt{\sum (y_i-\bar{y})^2}}$$
-
-* $r = +1$: perfect positive linear relationship
-* $r = -1$: perfect negative linear relationship
-* $r = 0$ : no linear relationship
-* $|r|$ closer to 1 => stronger linear association.
-
-**Applications:** Feature selection in machine learning (dropping highly-correlated
-redundant features), finance (correlation between stock returns), quality analysis
-(relationship between two measured process parameters).
-
-
-**Key Benefits of the Correlation:**
-
-
-*   Coefficient Quantifies Relationship Direction: Indicates whether variables move together positively or inversely.
-* Measures Strength: Shows the exact magnitude of association through values closer to -1 or +1.
-* Unit Independent: Remains uninfluenced by the original measurement units of the variables.
-* Scale and Origin Invariant: Unaffected by adding, subtracting, multiplying, or dividing data constants.* Calculation Check: Bounded range (-1 to +1) helps spot mathematical errors easily.
-* Aids Diversification: Helps investors combine uncorrelated assets to manage portfolio risk.
-* Improves Predictions: Enables forecasting trends and behaviors across business, science, and economics.
-
-
-
------ CODE -----
 # ---------------------------------------------------------------
 # 5A: Karl Pearson's Coefficient of Correlation
 # ---------------------------------------------------------------
@@ -1024,34 +672,37 @@ plt.legend()
 plt.grid(alpha=0.3)
 plt.show()
 
------ OUTPUT -----
-Pearson correlation coefficient (from scratch) : 0.9949
-Pearson correlation coefficient (numpy check)  : 0.9949
-Interpretation: a strong positive linear relationship between hours studied and marks.
+Algorithm:
+
+1. Start.
+2. Import NumPy and Matplotlib libraries.
+3. Define a function to calculate Karl Pearson's correlation coefficient.
+4. Accept two datasets X and Y.
+5. Convert both datasets into NumPy arrays.
+6. Calculate the mean of X and Y.
+7. Calculate the numerator by multiplying the deviations of corresponding values from their means and finding their sum.
+8. Calculate the denominator using the square root of the sum of squared deviations of both datasets.
+9. Calculate the correlation coefficient by dividing the numerator by the denominator.
+10. Define sample data for hours studied and marks obtained.
+11. Calculate the correlation coefficient using the defined function.
+12. Verify the result using NumPy corrcoef().
+13. Interpret the correlation strength:
+    a. Greater than 0.7: Strong positive.
+    b. Greater than 0.3: Moderate positive.
+    c. Between -0.3 and 0.3: Weak or no linear relationship.
+    d. Greater than -0.7: Moderate negative.
+    e. Otherwise: Strong negative.
+14. Display the correlation coefficient and interpretation.
+15. Calculate the best-fit line using polyfit().
+16. Create a scatter plot of the given data.
+17. Draw the best-fit line on the scatter plot.
+18. Add title, axis labels, legend and grid.
+19. Display the graph.
+20. Stop.
 
 
 
-## 5D: Multiple Linear Regression
 
-**Theory**
-
-**Multiple Linear Regression** models a dependent variable $y$ as a linear combination of
-*several* independent variables $x_1, x_2, \dots, x_k$:
-
-$$y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_k x_k + \varepsilon$$
-
-The coefficients $\beta_i$ are estimated (typically via least squares) so that the sum of
-squared differences between actual and predicted $y$ is minimized. Model quality is judged
-using metrics such as **Mean Squared Error (MSE)** and **R² (coefficient of determination)** —
-the fraction of variance in $y$ explained by the model.
-
-**Applications:** House-price prediction (from size, location, age, etc.), predicting salaries
-from experience/education, demand forecasting from multiple market factors — any scenario
-where an outcome depends on several measurable inputs.
-
-
-
------ CODE -----
 # ---------------------------------------------------------------
 # 5D: Multiple Linear Regression (House Price dataset)
 # ---------------------------------------------------------------
@@ -1134,50 +785,38 @@ axes[1].set_title("Residual Plot")
 plt.tight_layout()
 plt.show()
 
------ OUTPUT -----
-Sample of the dataset:
-   Size_sqft  Bedrooms  Bathrooms  Distance_km   Price
-0       3674         3          3           24  720930
-1       1360         3          3           18  278531
-2       1794         1          2           15  340979
-3       1630         3          3           22  310506
-4       1595         3          3           23  311784
 
-Coefficients (beta_1..beta_4): [  199.63  2905.34  4464.79 -1400.55]
-Intercept (beta_0)            : -513.53
-Mean Squared Error (MSE)      : 41,255,013.99
-R^2 Score                     : 0.9990
+Algorithm:
 
-Fitted regression equation:
-Price = -513.53 + (199.63 * Size_sqft) + (2905.34 * Bedrooms) + (4464.79 * Bathrooms) + (-1400.55 * Distance_km)
-
-
-
-# PRACTICAL NO. 6 — Numerical Methods
-
-
-
-## 6A: Lagrange's Interpolation Method
-
-**Theory**
-
-Given $n$ data points $(x_0,y_0), \dots, (x_{n-1}, y_{n-1})$, **Lagrange interpolation**
-constructs a polynomial that passes through *all* of them, without needing to solve a system
-of equations directly:
-
-$$P(x) = \sum_{i=0}^{n-1} y_i \cdot L_i(x), \qquad
-L_i(x) = \prod_{j \neq i} \frac{x - x_j}{x_i - x_j}$$
-
-Each **Lagrange basis polynomial** $L_i(x)$ equals 1 at $x=x_i$ and 0 at every other data
-point, so the weighted sum reproduces every given $y_i$ exactly at its $x_i$.
-
-**Applications:** Estimating in-between values from sparse experimental/sensor data,
-constructing smooth curves through control points (CAD/graphics), numerical methods that
-build higher-order approximations (e.g. numerical integration/differentiation formulas).
+1. Start.
+2. Import Pandas, NumPy, Matplotlib and required Scikit-learn libraries.
+3. Generate a random dataset containing 120 houses.
+4. Generate input features:
+   a. House size.
+   b. Number of bedrooms.
+   c. Number of bathrooms.
+   d. Distance from city centre.
+5. Calculate house prices using the generated features and add random noise.
+6. Create a DataFrame containing all features and house prices.
+7. Display the first few rows of the dataset.
+8. Separate the independent variables (X) and dependent variable (Y).
+9. Split the dataset into training and testing sets using train_test_split().
+10. Create a Multiple Linear Regression model.
+11. Train the model using fit() on training data.
+12. Predict house prices using the testing data.
+13. Calculate Mean Squared Error (MSE).
+14. Calculate the R² score.
+15. Display the regression coefficients, intercept, MSE and R² score.
+16. Display the fitted regression equation.
+17. Calculate residuals using actual and predicted values.
+18. Create two subplots:
+    a. Actual price versus predicted price.
+    b. Predicted price versus residuals.
+19. Add titles, labels and reference lines.
+20. Display both graphs.
+21. Stop.
 
 
-
------ CODE -----
 
 # ---------------------------------------------------------------
 # 6A: Lagrange's Interpolation Method
@@ -1204,8 +843,8 @@ def lagrange_interpolation(x_points, y_points, x_val):
 # Sample data points
 x = np.array([1, 2, 3, 4, 5])
 y = np.array([2, 4, 1, 3, 7])
-x_new = 2.5
 
+x_new = 2.5
 y_new = lagrange_interpolation(x, y, x_new)
 print(f"Interpolated value at x = {x_new} is y = {y_new:.4f}")
 
@@ -1225,34 +864,40 @@ plt.legend()
 plt.grid(alpha=0.3)
 plt.show()
 
------ OUTPUT -----
-Interpolated value at x = 2.5 is y = 2.1953
+
+Algorithm:
+
+1. Start.
+2. Import NumPy and Matplotlib libraries.
+3. Define a function for Lagrange interpolation.
+4. Accept the known x-coordinates, y-coordinates and the value at which interpolation is required.
+5. Find the total number of data points.
+6. Initialize the result to zero.
+7. Repeat for each data point:
+   a. Initialize the term with the corresponding y-value.
+   b. Traverse all other data points.
+   c. If the indices are different, calculate the Lagrange basis factor:
+      (x_val - x[j]) / (x[i] - x[j]).
+   d. Multiply the term by this factor.
+   e. Add the term to the final result.
+8. Return the interpolated value.
+9. Define the given x and y data points.
+10. Set the required interpolation value x_new = 2.5.
+11. Call the Lagrange interpolation function.
+12. Display the interpolated value.
+13. Generate multiple x-values within the given range.
+14. Calculate corresponding y-values using the interpolation function.
+15. Plot the original data points using a scatter plot.
+16. Draw the Lagrange interpolation curve.
+17. Highlight the interpolated point.
+18. Add title, axis labels, legend and grid.
+19. Display the graph.
+20. Stop.
 
 
 
-## 6B: Newton's (Divided-Difference) Interpolation Method
-
-**Theory**
-
-**Newton's divided-difference interpolation** builds the same interpolating polynomial as
-Lagrange, but incrementally, using a table of **divided differences**:
-
-$$f[x_i] = y_i, \qquad f[x_i, \dots, x_{i+j}] = \frac{f[x_{i+1},\dots,x_{i+j}] - f[x_i,\dots,x_{i+j-1}]}{x_{i+j} - x_i}$$
-
-The interpolating polynomial is then:
-
-$$P(x) = f[x_0] + f[x_0,x_1](x-x_0) + f[x_0,x_1,x_2](x-x_0)(x-x_1) + \dots$$
-
-**Advantage over Lagrange:** if a new data point is added, Newton's form only needs one more
-term added to the table — the earlier terms don't need to be recomputed, unlike Lagrange's
-formula which must be rebuilt from scratch.
-
-**Applications:** Same as Lagrange (curve fitting, estimating unknown function values), and
-preferred in situations where data points are added incrementally (e.g. streaming sensor data).
 
 
-
------ CODE -----
 # ---------------------------------------------------------------
 # 6B: Newton's Divided-Difference Interpolation Method
 # ---------------------------------------------------------------
@@ -1314,24 +959,44 @@ plt.legend()
 plt.grid(alpha=0.3)
 plt.show()
 
------ OUTPUT -----
-[[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
-Divided-difference table (row i, column j = f[x_i,...,x_{i+j}]):
-['1.0000', '3.0000', '1.0000', '0.0000']
-['4.0000', '5.0000', '1.0000', '0.0000']
-['9.0000', '7.0000', '0.0000', '0.0000']
-['16.0000', '0.0000', '0.0000', '0.0000']
+Algorithm:
 
-Interpolated value at x = 2.5 is 6.2500
-(Exact x^2 value would be 6.25 - matches, since the data is exactly quadratic.)
+1. Start.
+2. Import NumPy and Matplotlib libraries.
+3. Define a function to calculate divided differences.
+4. Accept the x and y data points.
+5. Find the total number of data points.
+6. Initialize an n × n divided-difference table with zeros.
+7. Store the given y-values in the first column of the table.
+8. Calculate higher-order divided differences:
+   a. Traverse the columns from 1 to n-1.
+   b. Traverse the required rows in each column.
+   c. Calculate the difference between the previous column values.
+   d. Divide the result by the difference between the corresponding x-values.
+   e. Store the result in the current table position.
+9. Return the divided-difference table.
+10. Define a function for Newton interpolation.
+11. Accept the x-values, y-values and required interpolation value.
+12. Calculate the divided-difference table.
+13. Initialize the result with the first value of the divided-difference table.
+14. Initialize the product term to 1.
+15. Traverse the divided-difference coefficients:
+    a. Update the product term by multiplying it with (value - previous x-value).
+    b. Multiply the product term by the corresponding divided-difference coefficient.
+    c. Add the result to the final result.
+16. Return the interpolated value.
+17. Define the given data points for the function x².
+18. Calculate and display the divided-difference table.
+19. Set the interpolation value to 2.5.
+20. Call the Newton interpolation function.
+21. Display the interpolated value.
+22. Generate multiple x-values within the given range.
+23. Calculate corresponding y-values using Newton interpolation.
+24. Plot the original data points using a scatter plot.
+25. Draw the Newton interpolation curve.
+26. Highlight the interpolated point.
+27. Add title, axis labels, legend and grid.
+28. Display the graph.
+29. Stop.
 
-
-
------ CODE -----
-n = 4
-table = [[0.0] * n for i in range(n)]
-print(table)
-
------ OUTPUT -----
-[[0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0]]
 
